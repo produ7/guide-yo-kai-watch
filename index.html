@@ -1,0 +1,152 @@
+<!-- ===== YO-KAI WATCH 1 — GUIDE COMPLET (panneau HTML de CodePen) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+
+<header class="hero">
+  <div class="watch">
+    <div class="watch-face"><span class="watch-eye"></span></div>
+  </div>
+  <div class="hero-text">
+    <h1>Yo-kai Watch <span>1</span></h1>
+    <p>Le guide complet de Granval : soluce, Médallium des 245 Yo-kai, boss, fusions, légendaires et astuces.</p>
+  </div>
+  <div class="progress-box">
+    <div class="progress-label">Médallium : <b id="countFriends">0</b> / 245</div>
+    <div class="bar"><div id="barFriends"></div></div>
+    <div class="progress-label">Soluce : <b id="countSteps">0</b> / <span id="totalSteps">0</span> étapes</div>
+    <div class="bar"><div id="barSteps" class="alt"></div></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="accueil" class="active">🏠 Accueil</button>
+  <button data-tab="bases">⌚ Les bases</button>
+  <button data-tab="soluce">📖 Soluce</button>
+  <button data-tab="medallium">📒 Médallium</button>
+  <button data-tab="tribus">🛡️ Tribus</button>
+  <button data-tab="boss">👹 Boss</button>
+  <button data-tab="fusions">🔮 Évolutions & fusions</button>
+  <button data-tab="legendaires">✨ Légendaires</button>
+  <button data-tab="astuces">💡 Astuces</button>
+</nav>
+
+<main>
+  <!-- ACCUEIL -->
+  <section id="accueil" class="panel active">
+    <div class="grid cards">
+      <div class="card big">
+        <h2>Bienvenue à Granval !</h2>
+        <p>Pendant les vacances d'été, Nathan (ou Katie) part chercher des insectes sur le Mont Sylvestre et libère <b>Whisper</b> d'une vieille machine à capsules. En échange, il reçoit la <b>Yo-kai Watch</b>, une montre qui permet de voir les Yo-kai : ces esprits farceurs qui causent tous les petits problèmes du quotidien.</p>
+        <p>Ton but : te lier d'amitié avec un maximum de Yo-kai, résoudre les problèmes des habitants et remplir le Médallium.</p>
+      </div>
+      <div class="card stat"><span>245</span>Yo-kai dans le Médallium</div>
+      <div class="card stat"><span>8</span>tribus</div>
+      <div class="card stat"><span>11</span>chapitres + l'après-jeu</div>
+      <div class="card stat"><span>5</span>Yo-kai légendaires</div>
+    </div>
+
+    <h2 class="title">Les lieux de Granval</h2>
+    <div class="grid places" id="placesList"></div>
+
+    <h2 class="title">Les personnages</h2>
+    <div class="grid places">
+      <div class="card"><h3>Nathan Adams / Katie Forester</h3><p>Le héros ou l'héroïne (tu choisis au début). Porte la Yo-kai Watch.</p></div>
+      <div class="card"><h3>Whisper</h3><p>Le « majordome » Yo-kai. Il commente tout… et se trompe souvent. Il n'est pas dans le Médallium.</p></div>
+      <div class="card"><h3>Jibanyan</h3><p>Chat Yo-kai qui hante le carrefour de la petite criée. Ton premier vrai coéquipier (chapitre 2).</p></div>
+      <div class="card"><h3>Matt</h3><p>Ton ami fils de bonne famille, au cœur du chapitre 8.</p></div>
+    </div>
+  </section>
+
+  <!-- BASES -->
+  <section id="bases" class="panel">
+    <h2 class="title">Comprendre le jeu</h2>
+    <div class="grid cards2">
+      <div class="card"><h3>🔍 Trouver des Yo-kai</h3>
+        <p>Le <b>radar</b> de la montre s'agite quand un Yo-kai est proche. Utilise la <b>loupe</b> (écran tactile) et garde-la sur la zone jusqu'à ce qu'il apparaisse.</p>
+        <p>Cache-cache : les Yo-kai se cachent dans les <b>arbres, buissons, sous les voitures et distributeurs, dans les poubelles</b> et sur les poteaux. Ce qu'on trouve change selon <b>le jour, la nuit et la pluie</b>.</p></div>
+      <div class="card"><h3>⚔️ Le combat et la roue</h3>
+        <p>Tu équipes <b>6 Yo-kai</b> sur une roue : les <b>3 du haut combattent</b>, les 3 autres attendent. Tourne la roue pour changer de combattants à tout moment.</p>
+        <p>Les Yo-kai attaquent seuls. Toi, tu choisis la cible avec une <b>épingle</b>, donnes des objets, de la nourriture, et lances les <b>Animaximums</b> (super-attaques).</p></div>
+      <div class="card"><h3>💥 Animaximum</h3>
+        <p>Quand la jauge d'âme d'un Yo-kai est pleine, lance son Animaximum avec un mini-jeu sur l'écran tactile (tracer, tourner, tapoter des bulles…). Réussir vite = plus de puissance.</p></div>
+      <div class="card"><h3>💜 Envoûtements & purification</h3>
+        <p>Certains Yo-kai envoûtent tes coéquipiers (ils deviennent nuls, confus, endormis…). Fais tourner la roue pour les mettre <b>à l'arrière</b> et utilise <b>Purifier</b> avec le mini-jeu.</p></div>
+      <div class="card"><h3>🤝 Se faire des amis</h3>
+        <p>Après un combat, un Yo-kai peut te donner sa <b>médaille</b>. Pour augmenter les chances : donne-lui sa <b>nourriture préférée</b> pendant le combat (une fois par combat) et gagne vite.</p></div>
+      <div class="card"><h3>⌚ Rangs de la montre</h3>
+        <p>La montre évolue de <b>E à S</b> au fil de l'histoire. Chaque rang permet de voir des Yo-kai plus rares et d'ouvrir les <b>cadenas de couleur</b> qui bloquent certains passages.</p>
+        <ul class="ranks"><li><b>E</b> début</li><li><b>D</b> chapitre 4</li><li><b>C</b> chapitre 7</li><li><b>B</b> chapitre 8</li><li><b>A</b> chapitre 10</li><li><b>S</b> après-jeu</li></ul></div>
+    </div>
+
+    <h2 class="title">Nourriture préférée</h2>
+    <p class="muted">Clique sur une nourriture pour voir tous les Yo-kai qui l'adorent dans le Médallium.</p>
+    <div class="chips" id="foodChips"></div>
+  </section>
+
+  <!-- SOLUCE -->
+  <section id="soluce" class="panel">
+    <h2 class="title">Soluce de l'histoire</h2>
+    <p class="muted">Coche les étapes au fur et à mesure : ta progression est sauvegardée dans ton navigateur.</p>
+    <div id="chapters"></div>
+  </section>
+
+  <!-- MEDALLIUM -->
+  <section id="medallium" class="panel">
+    <h2 class="title">Médallium (245 Yo-kai)</h2>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Chercher un Yo-kai (nom FR ou anglais), un lieu…">
+      <select id="fTribe"><option value="">Toutes les tribus</option></select>
+      <select id="fRank"><option value="">Tous les rangs</option><option>E</option><option>D</option><option>C</option><option>B</option><option>A</option><option>S</option></select>
+      <select id="fFood"><option value="">Toutes les nourritures</option></select>
+      <select id="fOwned"><option value="">Tous</option><option value="yes">Déjà amis ✔</option><option value="no">Pas encore amis</option></select>
+      <button id="resetFilters" class="ghost">Réinitialiser</button>
+    </div>
+    <p class="muted" id="resultCount"></p>
+    <div class="grid yokai" id="yokaiGrid"></div>
+    <p class="note">* Nom anglais affiché : nom de la version française non vérifié.</p>
+  </section>
+
+  <!-- TRIBUS -->
+  <section id="tribus" class="panel">
+    <h2 class="title">Les 8 tribus</h2>
+    <p class="muted">Avec 2 ou 3 Yo-kai d'une même tribu côte à côte sur la partie active de la roue, tu actives un <b>bonus de tribu</b>.</p>
+    <div class="grid cards2" id="tribeCards"></div>
+  </section>
+
+  <!-- BOSS -->
+  <section id="boss" class="panel">
+    <h2 class="title">Tous les boss</h2>
+    <div class="grid cards2" id="bossCards"></div>
+  </section>
+
+  <!-- FUSIONS -->
+  <section id="fusions" class="panel">
+    <h2 class="title">Évolutions par niveau</h2>
+    <div class="table-wrap"><table id="evoTable"><thead><tr><th>Yo-kai</th><th>Niveau</th><th>Devient</th></tr></thead><tbody></tbody></table></div>
+    <h2 class="title">Fusions</h2>
+    <p class="muted">Les fusions se font au temple (Coteau fleuri) après le chapitre 4. Certaines utilisent un <b>objet</b> au lieu d'un deuxième Yo-kai.</p>
+    <div class="table-wrap"><table id="fusionTable"><thead><tr><th>Ingrédient 1</th><th></th><th>Ingrédient 2</th><th></th><th>Résultat</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- LEGENDAIRES -->
+  <section id="legendaires" class="panel">
+    <h2 class="title">Yo-kai légendaires</h2>
+    <p class="muted">Les pages scellées du Médallium s'ouvrent quand tu es ami avec <b>tous</b> les Yo-kai demandés. Ouvre alors la page et appuie sur A pour combattre / obtenir le légendaire. Les cases cochées viennent de ton Médallium.</p>
+    <div class="grid cards2" id="legendCards"></div>
+  </section>
+
+  <!-- ASTUCES -->
+  <section id="astuces" class="panel">
+    <h2 class="title">Astuces & secrets</h2>
+    <div class="grid cards2" id="tipCards"></div>
+  </section>
+</main>
+
+<footer>
+  Guide fan-made Yo-kai Watch 1 (3DS) · Yo-kai Watch © LEVEL-5 · Certains noms d'objets et de lieux sont des traductions descriptives.
+  <button id="resetAll" class="ghost small">Effacer ma progression</button>
+</footer>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="modalClose">✕</button><div id="modalContent"></div></div></div><!-- Liaison du CSS et du JS (éditeur CodePen avec fichiers) -->
+<link rel="stylesheet" href="./style.css">
+<script src="./script.js"></script>
